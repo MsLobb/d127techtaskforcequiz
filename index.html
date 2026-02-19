@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D127 Tech Task Force Persona Quiz</title>
+    <style>
+        :root {
+            /* Blue Palette */
+            --primary-blue: #1e3a8a; /* Deep Blue */
+            --accent-blue: #3b82f6;  /* Bright Blue */
+            --dark-gray: #2c3e50;
+            --light-gray: #f4f6f7;
+            --white: #ffffff;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--light-gray);
+            color: var(--text-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--white);
+            width: 100%;
+            max-width: 700px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Header / Logo Area */
+        .header {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-blue);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .header p {
+            margin: 5px 0 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Content Area */
+        .content {
+            padding: 40px;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Start Screen */
+        .start-screen h2 {
+            color: var(--primary-blue);
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .start-screen p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: var(--dark-gray);
+        }
+
+        /* Buttons */
+        .btn {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background-color: #172554;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn-accent {
+            background-color: var(--accent-blue);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        /* Quiz Screen */
+        .quiz-screen {
+            display: none;
+            width: 100%;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--accent-blue);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: var(--dark-gray);
+            text-align: left;
+            width: 100%;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .option-btn {
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            padding: 15px 20px;
+            text-align: left;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary-blue);
+            background-color: #eff6ff;
+        }
+
+        /* Result Screen */
+        .result-screen {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .archetype-icon {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .result-title {
+            color: var(--primary-blue);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .result-tagline {
+            color: var(--accent-blue);
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .result-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: var(--dark-gray);
+            background: var(--light-gray);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary-blue);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Grayslake District 127</h1>
+        <p>Instructional Technology Task Force</p>
+    </div>
+
+    <div class="content">
+        <!-- Start Screen -->
+        <div id="start-screen" class="start-screen">
+            <h2>What role will you play?</h2>
+            <p>
+                We aren't just looking for "tech experts"—we are looking for <strong>your</strong> voice. 
+                Whether you're a skeptic, a visionary, or a pragmatist, you have a vital role to play in the future of D127 classrooms.
+                <br><br>
+                Take this 2-minute diagnostic to discover your unique <strong>Task Force Archetype</strong>.
+            </p>
+            <button class="btn" onclick="startQuiz()">Discover My Role</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="quiz-screen">
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <div id="question-text" class="question-text"></div>
+            <div id="options-container" class="options-grid"></div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="result-screen">
+            <span id="result-icon" class="archetype-icon"></span>
+            <h2 id="result-title" class="result-title"></h2>
+            <div id="result-tagline" class="result-tagline"></div>
+            <div id="result-desc" class="result-description"></div>
+            <button class="btn btn-accent" onclick="restartQuiz()">Retake Quiz</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* SCORING KEYS:
+       FUT = Futurist
+       SKE = Skeptic
+       ARC = Architect
+       EFF = Efficiency Expert
+       GHO = Ghost
+       FIO = Field Operative
+       LIA = Liaison
+       TIN = Tinkerer
+       ANC = Anchor
+    */
+
+    const questions = [
+        {
+            text: "Scott and Vic are pitching a flashy new tool to replace our learning management system.",
+            options: [
+                { text: "Does it integrate smoothly with our SIS and current gradebook?", scores: { ARC: 3, EFF: 1 } },
+                { text: "I'll believe it when I test it live with my 3rd-period class.", scores: { FIO: 3, SKE: 1 } },
+                { text: "Is this actually going to improve learning, or is it just a gimmick?", scores: { SKE: 3, ANC: 1 } },
+                { text: "How does this scale for our district over the next 5 years?", scores: { FUT: 3, TIN: 1 } }
+            ]
+        },
+        {
+            text: "You’re mid-lesson and the tech platform crashes. What’s your next move?",
+            options: [
+                { text: "Pivot to an offline backup instantly. The tech shouldn't run the room.", scores: { ANC: 3, GHO: 1 } },
+                { text: "Dig into the error codes or settings to figure out exactly why it broke.", scores: { TIN: 3, ARC: 1 } },
+                { text: "Shoot a quick email to a buddy in your department to see if the whole system is down or if it's just you.", scores: { LIA: 3, ARC: 1 } },
+                { text: "Note exactly what failed and when, so you can add it to your pilot feedback report.", scores: { FIO: 3, EFF: 1 } }
+            ]
+        },
+        {
+            text: "A colleague from a different department says the new tech ruins their specific curriculum (e.g., Math equations don't format right).",
+            options: [
+                { text: "Advocate for them in the meeting. One size doesn't fit all departments.", scores: { LIA: 3, SKE: 1 } },
+                { text: "Try to find a clever hack or keyboard shortcut to make the tool work for them.", scores: { TIN: 3, EFF: 1 } },
+                { text: "Remind them of the long-term district vision and why we are shifting platforms.", scores: { FUT: 3, ARC: 1 } },
+                { text: "Agree with them. If it adds too many clicks or friction, the tool is flawed.", scores: { GHO: 3, EFF: 1 } }
+            ]
+        },
+        {
+            text: "You find a great resource, but it's a specific file type that doesn't open easily on student devices. Your stance:",
+            options: [
+                { text: "Use a free online converter to fix it quickly yourself.", scores: { EFF: 3, TIN: 1 } },
+                { text: "Ask IT to install a district-wide tool so this doesn't happen again.", scores: { ARC: 3, LIA: 1 } },
+                { text: "Skip it. If it doesn't open instantly for every student, it's not worth the hassle.", scores: { GHO: 3, SKE: 1 } },
+                { text: "Find a newer, web-based alternative that works on any device.", scores: { FUT: 3, FIO: 1 } }
+            ]
+        },
+        {
+            text: "What is your ultimate metric for a 'successful' piece of educational technology?",
+            options: [
+                { text: "It saves me 30 minutes of grading or administrative work a week.", scores: { EFF: 3, GHO: 1 } },
+                { text: "It fundamentally transforms what students are capable of creating.", scores: { FUT: 3, FIO: 1 } },
+                { text: "It is 100% reliable—it never crashes or loses my grades.", scores: { ARC: 3, ANC: 1 } },
+                { text: "It actually improves pedagogy better than paper and pencil.", scores: { SKE: 3, ANC: 1 } }
+            ]
+        },
+        {
+            text: "The team is discussing a potential switch to a new Learning Management System. It's a huge undertaking, but in your eyes, it will be a massive success if...",
+            options: [
+                { text: "...it gives me a 'sandbox' to play with so I can figure out how to build incredibly creative, interactive lessons.", scores: { TIN: 3, FIO: 1 } },
+                { text: "...it feels native to the larger system we're working in, unifying our district so Art, Math, and World Language are finally on one connected hub.", scores: { LIA: 3, ARC: 1 } },
+                { text: "...it creates a 'magic wand' workflow—something so simple and intuitive that it gives teachers their time back.", scores: { EFF: 3, GHO: 1 } },
+                { text: "...we use the transition to evaluate our 'why' and guarantee the new platform is a measurable upgrade for student learning.", scores: { ANC: 3, SKE: 1 } }
+            ]
+        },
+        {
+            text: "During a professional development day on a new tool, what are you doing?",
+            options: [
+                { text: "Ignoring the speaker and clicking every menu option to see what happens.", scores: { TIN: 3, FUT: 1 } },
+                { text: "Taking notes on how to summarize this for my department team later.", scores: { LIA: 3, EFF: 1 } },
+                { text: "Wondering if the old way was actually better and more dependable.", scores: { ANC: 3, SKE: 1 } },
+                { text: "Testing the tool live by building a mock lesson right then and there.", scores: { FIO: 3, TIN: 1 } }
+            ]
+        },
+        {
+            text: "If you could permanently delete one thing from modern EdTech, what would it be?",
+            options: [
+                { text: "Clunky, 10-step login screens. Give me invisible tech.", scores: { GHO: 3, EFF: 1 } },
+                { text: "Tools that only work for Core subjects and ignore the electives.", scores: { LIA: 3, SKE: 1 } },
+                { text: "Manual data entry. Everything should sync perfectly automatically.", scores: { ARC: 3, EFF: 1 } },
+                { text: " 'Fluff' features that look cool but don't impact actual learning.", scores: { SKE: 3, ANC: 1 } }
+            ]
+        },
+        {
+            text: "You've just been handed a new interactive tablet for your classroom. What is the first thing you do?",
+            options: [
+                { text: "Start walking around the room to see how far the wireless connection reaches before it lags.", scores: { FIO: 3, TIN: 1 } },
+                { text: "Look for apps that let me annotate over complex diagrams or 3D models for my next unit.", scores: { FUT: 3, ARC: 1 } },
+                { text: "Check if it works as a simple whiteboard in case the software glitches mid-lesson.", scores: { ANC: 3, GHO: 1 } },
+                { text: "Customize the shortcut buttons so I can launch my attendance and slides in one second.", scores: { EFF: 3, TIN: 1 } }
+            ]
+        },
+        {
+            text: "Fill in the blank: Technology in education should be ________.",
+            options: [
+                { text: "Revolutionary. It should push us forward.", scores: { FUT: 3, FIO: 1 } },
+                { text: "Seamless. It shouldn't get in the way of the lesson.", scores: { GHO: 3, EFF: 1 } },
+                { text: "Structured. It should organize the chaos.", scores: { ARC: 3, LIA: 1 } },
+                { text: "Reliable. It should work every time, or not be used at all.", scores: { ANC: 3, SKE: 1 } }
+            ]
+        }
+    ];
+
+    const archetypes = {
+        FUT: {
+            title: "The Futurist",
+            icon: "🚀",
+            tagline: "Visionary & Forward-Thinking",
+            desc: "You are the eyes on the horizon. Your role on this task force is to ensure we don't just buy what works for today, but what prepares D127 for five years from now. You prevent us from investing in 'dead-end' technology."
+        },
+        SKE: {
+            title: "The Skeptic",
+            icon: "⚖️",
+            tagline: "Quality Control & Critical Thinker",
+            desc: "You aren't anti-tech; you are pro-purpose. Your role is vital: you protect the district from 'shiny toy syndrome.' If a tool passes your scrutiny, the rest of the staff knows it's actually worth using."
+        },
+        ARC: {
+            title: "The Architect",
+            icon: "🏗️",
+            tagline: "Systems & Stability",
+            desc: "You see the big picture. You care about the 'plumbing'—how Windows talks to Chromebooks, how grades sync, and how data moves. Your role is to ensure that whatever we choose is sustainable and doesn't break our infrastructure."
+        },
+        EFF: {
+            title: "The Efficiency Expert",
+            icon: "⏱️",
+            tagline: "Workflow & Speed",
+            desc: "Time is your currency. You judge technology by one metric: 'Does this give me my prep period back?' Your role is to find the tools that automate the drudgery so teachers can focus on students, not data entry."
+        },
+        GHO: {
+            title: "The Ghost",
+            icon: "👻",
+            tagline: "Seamlessness & Simplicity",
+            desc: "You believe the best technology is invisible. If it takes 10 clicks to login, you're out. Your role is to fight for 'frictionless' experiences, ensuring that the tech never gets in the way of the lesson."
+        },
+        FIO: {
+            title: "The Field Operative",
+            icon: "🧪",
+            tagline: "Pilot Lead & Risk Taker",
+            desc: "You don't want to talk about it; you want to try it. Your role is to be the first to break things. You'll take the prototypes into your classroom, test them with real students, and report back the messy truth."
+        },
+        LIA: {
+            title: "The Liaison",
+            icon: "📢",
+            tagline: "Voice of the People",
+            desc: "You represent the specific needs of your department. Whether it's Fine Arts, CTE, or World Language, your role is to ensure we don't make a 'one-size-fits-all' decision that leaves your specific colleagues behind."
+        },
+        TIN: {
+            title: "The Tinkerer",
+            icon: "🛠️",
+            tagline: "Stress-Tester & Bug Hunter",
+            desc: "You love to push buttons just to see what happens. Your role is to find the limits of the system. You'll discover the glitches, the hacks, and the workarounds before we ever roll it out to the whole staff."
+        },
+        ANC: {
+            title: "The Anchor",
+            icon: "⚓",
+            tagline: "Reliability & Reality",
+            desc: "You value stability above all else. You remind the group that change is hard and expensive. Your role is to keep us grounded—ensuring we don't abandon dependable tools just for the sake of novelty."
+        }
+    };
+
+    let currentQuestion = 0;
+    let scores = {
+        FUT: 0, SKE: 0, ARC: 0, EFF: 0, GHO: 0, FIO: 0, LIA: 0, TIN: 0, ANC: 0
+    };
+
+    function startQuiz() {
+        document.getElementById('start-screen').style.display = 'none';
+        document.getElementById('quiz-screen').style.display = 'block';
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        const q = questions[currentQuestion];
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const progressFill = document.getElementById('progress-fill');
+
+        // Animation reset
+        questionText.classList.remove('fade-in');
+        void questionText.offsetWidth; // trigger reflow
+        questionText.classList.add('fade-in');
+
+        questionText.innerText = `${currentQuestion + 1}. ${q.text}`;
+        optionsContainer.innerHTML = '';
+
+        q.options.forEach((opt, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn fade-in';
+            btn.style.animationDelay = `${index * 0.1}s`;
+            btn.innerText = opt.text;
+            btn.onclick = () => handleAnswer(opt.scores);
+            optionsContainer.appendChild(btn);
+        });
+
+        // Update progress bar
+        const progress = ((currentQuestion) / questions.length) * 100;
+        progressFill.style.width = `${progress}%`;
+    }
+
+    function handleAnswer(points) {
+        // Add points
+        for (const [key, value] of Object.entries(points)) {
+            scores[key] += value;
+        }
+
+        currentQuestion++;
+
+        if (currentQuestion < questions.length) {
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        document.getElementById('quiz-screen').style.display = 'none';
+        document.getElementById('result-screen').style.display = 'block';
+
+        // Calculate Winner
+        let maxScore = -1;
+        let winnerKey = '';
+        
+        // Find highest score
+        for (const [key, value] of Object.entries(scores)) {
+            if (value > maxScore) {
+                maxScore = value;
+                winnerKey = key;
+            } else if (value === maxScore) {
+                // Tie-breaker logic: Prioritize "Action" roles (FIO, TIN) if tied with "Thinker" roles
+                if (['FIO', 'TIN', 'LIA'].includes(key)) {
+                    winnerKey = key;
+                }
+            }
+        }
+
+        const result = archetypes[winnerKey];
+
+        document.getElementById('result-icon').innerText = result.icon;
+        document.getElementById('result-title').innerText = result.title;
+        document.getElementById('result-tagline').innerText = result.tagline;
+        document.getElementById('result-desc').innerText = result.desc;
+    }
+
+    function restartQuiz() {
+        currentQuestion = 0;
+        scores = { FUT: 0, SKE: 0, ARC: 0, EFF: 0, GHO: 0, FIO: 0, LIA: 0, TIN: 0, ANC: 0 };
+        document.getElementById('result-screen').style.display = 'none';
+        document.getElementById('start-screen').style.display = 'block';
+    }
+
+</script>
+
+</body>
+</html>
